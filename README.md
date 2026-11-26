@@ -2,7 +2,7 @@
 
 Aplicação web de e-commerce focada em peças e componentes para computadores gamers de alta performance.
 
-🔗 **Acesse a loja online:** https://netlify.app
+🔗 **Acesse a loja online:** https://gamersparts-marcus.netlify.app
 
 ## ✨ Funcionalidades
 * **Visual Dark Mode Gamer:** Interface escura com destaques em verde neon e cartões interativos.
