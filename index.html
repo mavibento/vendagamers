@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/stylesite.css">
+    <title>GamerParts - Peças para Computadores Gamers</title>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div>
+                <h1>Gamer<span>Parts</span></h1>
+                <p>Hardware de alta performance para o seu setup</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="btn-carrinho-topo" onclick="abrirCarrinho()">
+                🛒 Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Monte o PC Gamer dos Seus Sonhos</h2>
+        <p>Placas de vídeo, processadores, memórias DDR5 e fontes com entrega rápida e garantia.</p>
+        <a href="#produtos" class="btn-destaque">Explorar Catálogo</a>
+    </section>
+
+    <section id="produtos">
+        <h2>Nossos Produtos</h2>
+
+        <!-- Barra de Filtros -->
+        <div class="filtros">
+            <button class="btn-filtro ativo" onclick="filtrarCategoria('todos', this)">Todos</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('gpu', this)">Placas de Vídeo</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('cpu', this)">Processadores</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('ram', this)">Memória RAM</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('ssd', this)">SSD</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('fonte', this)">Fontes</button>
+            <button class="btn-filtro" onclick="filtrarCategoria('cooler', this)">Coolers</button>
+        </div>
+        
+        <div class="categoria-bloco" data-categoria="gpu">
+            <h3>Placas de Vídeo</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">GPU</span>
+                    <h4>RTX 4090 24GB</h4>
+                    <p class="preco">R$ 8.999,00</p>
+                    <p class="desc">A placa de vídeo mais poderosa do mercado para 4K e Ray Tracing.</p>
+                    <button onclick="adicionarAoCarrinho('RTX 4090 24GB', 8999)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">GPU</span>
+                    <h4>RTX 4080 16GB</h4>
+                    <p class="preco">R$ 6.499,00</p>
+                    <p class="desc">Excelente desempenho para jogos competitivos e gráficos no ultra.</p>
+                    <button onclick="adicionarAoCarrinho('RTX 4080 16GB', 6499)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="categoria-bloco" data-categoria="cpu">
+            <h3>Processadores</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">CPU</span>
+                    <h4>Intel Core i9-13900K</h4>
+                    <p class="preco">R$ 3.299,00</p>
+                    <p class="desc">Processador de alta performance com 24 núcleos e até 5.8GHz.</p>
+                    <button onclick="adicionarAoCarrinho('Intel Core i9-13900K', 3299)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">CPU</span>
+                    <h4>AMD Ryzen 9 7950X</h4>
+                    <p class="preco">R$ 2.999,00</p>
+                    <p class="desc">16 núcleos e 32 threads para máximo desempenho em jogos e render.</p>
+                    <button onclick="adicionarAoCarrinho('AMD Ryzen 9 7950X', 2999)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="categoria-bloco" data-categoria="ram">
+            <h3>Memória RAM</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">RAM</span>
+                    <h4>Corsair Vengeance RGB 32GB</h4>
+                    <p class="preco">R$ 899,00</p>
+                    <p class="desc">Kit DDR5 5600MHz (2x16GB) com iluminação RGB sincronizável.</p>
+                    <button onclick="adicionarAoCarrinho('Corsair Vengeance RGB 32GB', 899)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">RAM</span>
+                    <h4>Kingston Fury Beast 64GB</h4>
+                    <p class="preco">R$ 1.299,00</p>
+                    <p class="desc">Máxima capacidade e velocidade para streaming e multitarefa pesada.</p>
+                    <button onclick="adicionarAoCarrinho('Kingston Fury Beast 64GB', 1299)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="categoria-bloco" data-categoria="ssd">
+            <h3>SSD</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">NVMe</span>
+                    <h4>Samsung 990 Pro 2TB</h4>
+                    <p class="preco">R$ 1.599,00</p>
+                    <p class="desc">SSD NVMe PCIe 4.0 com leitura de até 7.450 MB/s.</p>
+                    <button onclick="adicionarAoCarrinho('Samsung 990 Pro 2TB', 1599)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">NVMe</span>
+                    <h4>WD Black SN850X 1TB</h4>
+                    <p class="preco">R$ 699,00</p>
+                    <p class="desc">Carregamento instantâneo para seus jogos favoritos.</p>
+                    <button onclick="adicionarAoCarrinho('WD Black SN850X 1TB', 699)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="categoria-bloco" data-categoria="fonte">
+            <h3>Fontes</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">PSU</span>
+                    <h4>Corsair RM1000x 1000W</h4>
+                    <p class="preco">R$ 999,00</p>
+                    <p class="desc">Fonte 100% modular certificação 80 Plus Gold ultra silenciosa.</p>
+                    <button onclick="adicionarAoCarrinho('Corsair RM1000x 1000W', 999)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">PSU</span>
+                    <h4>EVGA SuperNOVA 850W</h4>
+                    <p class="preco">R$ 699,00</p>
+                    <p class="desc">Energia estável e confiável com proteções completas.</p>
+                    <button onclick="adicionarAoCarrinho('EVGA SuperNOVA 850W', 699)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="categoria-bloco" data-categoria="cooler">
+            <h3>Coolers</h3>
+            <ul>
+                <li>
+                    <span class="tag-peca">Air Cooler</span>
+                    <h4>Noctua NH-D15</h4>
+                    <p class="preco">R$ 399,00</p>
+                    <p class="desc">Refrigeração a ar de torre dupla com desempenho extremo.</p>
+                    <button onclick="adicionarAoCarrinho('Noctua NH-D15', 399)">Comprar</button>
+                </li>
+                <li>
+                    <span class="tag-peca">Water Cooler</span>
+                    <h4>NZXT Kraken X73 360mm</h4>
+                    <p class="preco">R$ 699,00</p>
+                    <p class="desc">Refrigeração líquida de 360mm com bomba iluminada RGB.</p>
+                    <button onclick="adicionarAoCarrinho('NZXT Kraken X73 360mm', 699)">Comprar</button>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="sobre">
+        <h2>Sobre Nós</h2>
+        <p>A GamerParts é uma loja especializada em peças de hardware para computadores gamers. Trabalhamos com componentes selecionados para entregar máximo FPS, refrigeração eficiente e durabilidade para o seu setup.</p>
+    </section>
+
+    <section id="contato">
+        <h2>Fale Conosco</h2>
+        <form onsubmit="enviarContato(event)">
+            <label>Nome:</label>
+            <input type="text" name="nome" placeholder="Seu nome" required>
+            
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="seu@email.com" required>
+            
+            <label>Mensagem:</label>
+            <textarea name="mensagem" placeholder="Qual peça você está procurando?" required></textarea>
+            
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+
+    <!-- Gaveta Lateral do Carrinho de Compras -->
+    <div id="modal-carrinho" class="modal-carrinho">
+        <div class="carrinho-conteudo">
+            <div class="carrinho-topo">
+                <h3>🛒 Seu Setup (Carrinho)</h3>
+                <button class="btn-fechar" onclick="fecharCarrinho()">✕</button>
+            </div>
+            <ul id="lista-carrinho" class="lista-carrinho">
+                <li class="vazio">Seu carrinho está vazio.</li>
+            </ul>
+            <div class="carrinho-rodape">
+                <p class="total-texto">Total: <span id="valor-total">R$ 0,00</span></p>
+                <button class="btn-finalizar" onclick="finalizarWhatsApp()">Finalizar Pedido no WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 GamerParts - Desenvolvido por Marcus Freitas.</p>
+        <p>Parceiros oficiais: <a href="#produtos">Shopee</a> | <a href="#produtos">Mercado Livre</a></p>
+    </footer>
+
+    <script>
+        let carrinho = [];
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({ nome, preco });
+            atualizarCarrinho();
+        }
